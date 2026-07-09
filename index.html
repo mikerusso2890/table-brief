@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Table Brief: July 9, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',sans-serif;background:#f4f5f6;color:#222;min-height:100vh}
+.page{max-width:960px;margin:0 auto;background:#fff;box-shadow:0 2px 24px rgba(0,0,0,.10);min-height:100vh}
+.brief-header{background:#0098ce;color:#fff;padding:2.5rem 2.5rem 2rem}
+.brief-header .eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin-bottom:.35rem}
+.brief-header h1{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:700;line-height:1.05}
+.brief-header .meta{font-size:13px;opacity:.8;margin-top:.5rem;font-weight:300}
+.nav-bar{display:flex;flex-wrap:wrap;gap:6px;padding:1rem 2.5rem;background:#f4f5f6;border-bottom:1px solid #e0e2e4;position:sticky;top:0;z-index:100}
+.nav-btn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;border:1px solid #c8cbcf;background:#fff;color:#555;cursor:pointer;transition:all .15s}
+.nav-btn:hover,.nav-btn.active{background:#0098ce;color:#fff;border-color:#0098ce}
+.section{display:none;padding:2rem 2.5rem 3rem}
+.section.active{display:block}
+.sh{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0098ce;margin-bottom:1.25rem}
+.p-list{display:flex;flex-direction:column;gap:8px}
+.p-item{display:flex;align-items:flex-start;gap:14px;padding:13px 16px;background:#f4f5f6;border-radius:8px;border-left:4px solid #0098ce}
+.p-item.urgent{border-left-color:#c0392b;background:#fdf3f2}
+.p-num{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;color:#0098ce;min-width:24px;line-height:1.1}
+.p-item.urgent .p-num{color:#c0392b}
+.p-title{font-size:14px;font-weight:600;color:#222;line-height:1.3}
+.p-note{font-size:12px;color:#666;margin-top:3px;line-height:1.5}
+.cg{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.ic{border:1px solid #e0e2e4;border-radius:10px;overflow:hidden}
+.ich{padding:10px 16px;background:#f4f5f6;border-bottom:1px solid #e0e2e4;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:#222;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.icb{padding:12px 16px}
+.sl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#0098ce;margin-bottom:5px}
+.bt{font-size:12px;color:#555;line-height:1.6}
+.al{list-style:none}
+.al li{font-size:12px;color:#333;padding:5px 0 5px 18px;position:relative;line-height:1.45;border-bottom:1px solid #f0f1f2}
+.al li:last-child{border-bottom:none}
+.al li::before{content:'▸';position:absolute;left:0;color:#0098ce;font-size:11px;top:5px}
+.cl{list-style:none}
+.cl li{font-size:12px;color:#555;padding:4px 0 4px 18px;position:relative;line-height:1.45;border-bottom:1px solid #f0f1f2}
+.cl li:last-child{border-bottom:none}
+.cl li::before{content:'✓';position:absolute;left:0;color:#1d9e75;font-size:11px;font-weight:700;top:4px}
+.ob{background:#eef6fb;border-radius:8px;padding:12px 14px;border-left:4px solid #005da6}
+.ob .sl{color:#005da6}
+.ol{list-style:none}
+.ol li{font-size:12px;color:#333;padding:4px 0 4px 16px;position:relative;line-height:1.45}
+.ol li::before{content:'◆';position:absolute;left:0;color:#005da6;font-size:8px;top:6px}
+.ab{background:#fdf3f2;border-radius:8px;padding:12px 14px;border-left:4px solid #c0392b;margin-bottom:12px}
+.ab .sl{color:#c0392b}
+.abl{list-style:none}
+.abl li{font-size:12px;color:#333;padding:4px 0 4px 16px;position:relative;line-height:1.45}
+.abl li::before{content:'!';position:absolute;left:0;color:#c0392b;font-size:11px;font-weight:700;top:3px}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 11px;border-radius:99px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+.b-prog{background:#d6eaf8;color:#0f4c81}
+.b-rev{background:#fde8c2;color:#7a4800}
+.b-done{background:#d4f0e4;color:#0a5c3e}
+.b-wait{background:#ebebeb;color:#555}
+.b-urg{background:#fce4e4;color:#8b1a1a}
+.b-launch{background:#fce4ef;color:#7a1c3e}
+.brief-footer{background:#4b4f54;color:#d1d3d3;padding:1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center}
+.brief-footer span{opacity:.75}
+a{color:#0098ce;text-decoration:none}
+a:hover{text-decoration:underline}
+@media print{.nav-bar{display:none}.section{display:block!important;page-break-before:always}.section:first-of-type{page-break-before:avoid}body{background:#fff}.page{box-shadow:none}}
+@media(max-width:640px){.brief-header{padding:1.5rem}.nav-bar{padding:.75rem 1rem}.section{padding:1.25rem 1rem 2rem}.brief-footer{flex-direction:column;gap:4px;text-align:center}.brief-header h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="brief-header">
+  <div class="eyebrow">J&R Marketing</div>
+  <h1>The Table Brief: July 9, 2026</h1>
+  <div class="meta">July 9, 2026 &nbsp;·&nbsp; Prepared for The Table</div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn active" onclick="S('priorities',this)">Priorities</button>
+  <button class="nav-btn" onclick="S('delman',this)">Delman Watches</button>
+  <button class="nav-btn" onclick="S('pbsea',this)">PBSEA</button>
+  <button class="nav-btn" onclick="S('hoteldog',this)">Hotel for Homeless Dogs</button>
+  <button class="nav-btn" onclick="S('atlantic',this)">Atlantic Abatement</button>
+  <button class="nav-btn" onclick="S('royce',this)">The Royce</button>
+  <button class="nav-btn" onclick="S('fleet',this)">Fleet Plumbing</button>
+  <button class="nav-btn" onclick="S('windwalker',this)">Windwalker</button>
+  <button class="nav-btn" onclick="S('reavis',this)">Reavis Law</button>
+  <button class="nav-btn" onclick="S('fly',this)">FLY Initiative</button>
+  <button class="nav-btn" onclick="S('detective',this)">Detective Perspective</button>
+  <button class="nav-btn" onclick="S('novo',this)">Novo Design Build</button>
+  <button class="nav-btn" onclick="S('appleval',this)">Apple Valley Oil</button>
+  <button class="nav-btn" onclick="S('american',this)">American Sustainable</button>
+  <button class="nav-btn" onclick="S('discussion',this)">Discussion Points</button>
+</div>
+
+<!-- ============ PRIORITIES ============ -->
+<div id="priorities" class="section active">
+  <div class="sh">Priority items — July 9, 2026</div>
+  <div class="p-list">
+
+    <div class="p-item"><span class="p-num">1</span><div>
+      <div class="p-title">Delman Watches — Domain & Email Migration to GoDaddy / Google</div>
+      <div class="p-note">Need to update Delman on migrating their domain and emails over to our GoDaddy and setting them up in Google. Rough annual cost after Justin's 2-year renewal expires: ~$280–$300. If we are continuing web updates, communicate the process and billing update to client. Confirm we can move forward and coordinate with Justin as needed.</div>
+    </div></div>
+
+    <div class="p-item"><span class="p-num">2</span><div>
+      <div class="p-title">PBSEA — Condolences Email, Logo Concepts, Scheduling & Design Review</div>
+      <div class="p-note">Email Lammis with condolences and update that logo concepts will be sent over next week. Coordinate scheduling for drone/video footage (TBD) and photos on August 14 at 11:00AM for the Annual Tenant Cookout for the website gallery. Confirm a website design review prior to August 7.</div>
+    </div></div>
+
+    <div class="p-item urgent"><span class="p-num">3</span><div>
+      <div class="p-title">🔴 Hotel for Homeless Dogs — Access Issues & URL Clarification</div>
+      <div class="p-note">Touch on ongoing access issues — this is not a Dev issue based on all investigating completed. Update client that the correct URL across social media and Google should be https://thehotelforhomelessdogs.com/ and explain that legacy/older browsers and platforms are outdated and unable to establish a secure connection, causing the site not to load.</div>
+    </div></div>
+
+    <div class="p-item"><span class="p-num">4</span><div>
+      <div class="p-title">Atlantic Abatement — Header Video Ready, Confirm Next Steps</div>
+      <div class="p-note">First version of edited website header video is here: <a href="https://f.io/_DIe3Pf5" target="_blank">https://f.io/_DIe3Pf5</a>. Decision needed: send to client for review as-is, update staging site first, make additional edits, or hold pending marketing proposal? Confirm next steps.</div>
+    </div></div>
+
+    <div class="p-item"><span class="p-num">5</span><div>
+      <div class="p-title">Schedule: Dev Team/Maintenance/Hosting Meeting</div>
+      <div class="p-note">Get a date on the calendar for the Dev Team, Maintenance, and Hosting review meeting.</div>
+    </div></div>
+
+    <div class="p-item"><span class="p-num">6</span><div>
+      <div class="p-title">Schedule: Table Structure / PM Alignment Meeting</div>
+      <div class="p-note">Get a date on the calendar for the Table Structure and PM Alignment meeting.</div>
+    </div></div>
+
+  </div>
+</div>
+
+<!-- ============ DELMAN WATCHES ============ -->
+<div id="delman" class="section">
+  <div class="sh">Delman Watches — Domain &amp; Email Migration</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Background</div>
+      <div class="icb">
+        <p class="bt">Justin Marshall recently completed a 2-year renewal on their domains. Once that expires, the rough annual cost to migrate to our GoDaddy and set up in Google would be approximately $280–$300. Since J&amp;R is already handling all web updates, this is a natural next step.</p>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Plan</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Confirm internally that we can and want to move forward with taking over domain and email management</li>
+          <li>Communicate the migration process and billing update to the client</li>
+          <li>Coordinate with Justin Marshall on the transfer as needed</li>
+          <li>Set up email accounts in Google Workspace</li>
+          <li>Note: with Gmail, email reliability is not a major concern</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Internal go-ahead confirmed</li>
+        <li>Client informed of process and cost</li>
+        <li>Justin Marshall coordinated with on transfer timing</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PBSEA ============ -->
+<div id="pbsea" class="section">
+  <div class="sh">PBSEA — Lammis Update &amp; Scheduling</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Email to Send — Lammis</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Lead with condolences</li>
+          <li>Update that logo concepts will be sent over next week</li>
+          <li>Coordinate scheduling for drone/video footage — date TBD</li>
+          <li>Confirm photos on <strong>August 14 at 11:00AM</strong> — Annual Tenant Cookout for website gallery</li>
+          <li>Confirm a website design review prior to <strong>August 7</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Condolences email sent to Lammis</li>
+        <li>Logo concepts ready to send next week</li>
+        <li>August 14 photo shoot confirmed</li>
+        <li>Design review scheduled before August 7</li>
+        <li>Drone/video shoot date to be determined</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOTEL FOR HOMELESS DOGS ============ -->
+<div id="hoteldog" class="section">
+  <div class="sh">Hotel for Homeless Dogs — Access Issues &amp; URL Fix</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Access Issues — Finding</div>
+      <div class="icb">
+        <p class="bt">After thorough investigation, this is not a development issue. All items found have been investigated and fixed. The root cause is legacy/outdated browsers and platforms that are unable to establish a secure connection.</p>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Client Update — URL Correction Needed</div>
+      <div class="icb">
+        <div class="sl" style="margin-bottom:6px">Correct URL to use everywhere</div>
+        <p class="bt" style="margin-bottom:10px"><a href="https://thehotelforhomelessdogs.com/" target="_blank">https://thehotelforhomelessdogs.com/</a></p>
+        <ul class="al">
+          <li>This URL must be updated across all social media profiles</li>
+          <li>Must be updated in Google Business Profile</li>
+          <li>Explain to client: legacy/older browsers and platforms cannot establish a secure connection, which causes the site not to load — this is a platform limitation, not a site issue</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Client updated with explanation of access issue root cause</li>
+        <li>Correct URL communicated and updated across all platforms</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ATLANTIC ABATEMENT ============ -->
+<div id="atlantic" class="section">
+  <div class="sh">Atlantic Abatement — Header Video &amp; Next Steps</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">First Edited Header Video — Ready for Review</div>
+      <div class="icb">
+        <p class="bt" style="margin-bottom:8px">First version of the edited website header video is complete.</p>
+        <p class="bt"><a href="https://f.io/_DIe3Pf5" target="_blank">https://f.io/_DIe3Pf5</a></p>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Decision Needed — What Are the Next Steps?</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Option A: Send to client for review as-is</li>
+          <li>Option B: Update on staging site first, then send</li>
+          <li>Option C: Make additional internal edits before sending anything</li>
+          <li>Option D: Hold and include as part of marketing proposal/next steps package</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Next steps confirmed at The Table</li>
+        <li>Assigned owner for whichever path is chosen</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ THE ROYCE ============ -->
+<div id="royce" class="section">
+  <div class="sh">The Royce Newport</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Website fully built on WordPress</li>
+          <li>All 83 blogs added to the new site</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">In Progress &amp; Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Remaining customizations to be completed</li>
+          <li>Planning review with client next week to update them and check in on content feedback</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Customizations completed</li>
+        <li>Client review scheduled for next week</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FLEET PLUMBING ============ -->
+<div id="fleet" class="section">
+  <div class="sh">Fleet Plumbing</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Fully built out on WordPress</li>
+          <li>Maintenance paused</li>
+          <li>Two outstanding invoices voided</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">In Progress &amp; Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Currently customizing Service Pages</li>
+          <li>Planning review for next week — goal is to get this site launched ASAP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Service pages customized</li>
+        <li>Review scheduled next week</li>
+        <li>Site launched ASAP following review</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WINDWALKER ============ -->
+<div id="windwalker" class="section">
+  <div class="sh">Windwalker Pet Therapy</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Status</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Video requirements email sent to client</li>
+          <li>Website pages currently being built out</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Request website design review with client in update email this week</li>
+          <li>Fine tune current version in preparation for that review</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Design review requested and scheduled</li>
+        <li>Current version refined ahead of review</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REAVIS LAW ============ -->
+<div id="reavis" class="section">
+  <div class="sh">Reavis Law</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Site successfully launched</li>
+          <li>Hosting and maintenance email sent to client</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Outstanding</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Sending follow-up email regarding maintenance setup so it can be activated for them</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Maintenance follow-up email sent</li>
+        <li>Maintenance plan set up and active</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FLY INITIATIVE ============ -->
+<div id="fly" class="section">
+  <div class="sh">FLY Initiative</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Met with Marcy in person and reviewed all versions discussed</li>
+          <li>Design direction landed and approved moving forward</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Send Marcy the updated URL with the new design next week</li>
+          <li>Review call scheduled for <strong>Thursday at 12PM</strong> — full design review with all pages</li>
+          <li>Proceed with development once call is complete and design is confirmed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Updated URL sent to Marcy next week</li>
+        <li>Thursday 12PM review call completed</li>
+        <li>Development greenlit post-call</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DETECTIVE PERSPECTIVE ============ -->
+<div id="detective" class="section">
+  <div class="sh">Detective Perspective</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Outstanding</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Need to follow up on new designs that were sent over</li>
+          <li>Goal is to schedule a website review once designs are responded to</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcome needed</div>
+      <ul class="ol">
+        <li>Follow-up sent to client on new designs</li>
+        <li>Website review scheduled</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NOVO DESIGN BUILD ============ -->
+<div id="novo" class="section">
+  <div class="sh">Novo Design Build</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Info requested from kickoff call has been received</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Write up vectorizing logo and style guide</li>
+          <li>Begin building out website design</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Logo vectorization and style guide written up</li>
+        <li>Website design started</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APPLE VALLEY OIL ============ -->
+<div id="appleval" class="section">
+  <div class="sh">Apple Valley Oil</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Completed</div>
+      <div class="icb">
+        <ul class="cl">
+          <li>Joe sent approved Google review responses to client</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ic">
+      <div class="ich">Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Update email being sent to client this week</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AMERICAN SUSTAINABLE ============ -->
+<div id="american" class="section">
+  <div class="sh">American Sustainable</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Next Steps</div>
+      <div class="icb">
+        <ul class="al">
+          <li>Update email to be sent to client this week</li>
+          <li>Finalize list of suggested name and logo designs</li>
+          <li>Confirm sitemap</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ob">
+      <div class="sl">Outcomes needed</div>
+      <ul class="ol">
+        <li>Update email sent this week</li>
+        <li>Name/logo suggestions finalized and ready to present</li>
+        <li>Sitemap confirmed</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DISCUSSION POINTS ============ -->
+<div id="discussion" class="section">
+  <div class="sh">Discussion Points — The Table</div>
+  <div class="cg">
+    <div class="ic">
+      <div class="ich">Office Setup — Glass Wall, Barn Door &amp; Digital Area</div>
+      <div class="icb">
+        <p class="bt" style="margin-bottom:10px">Discuss the planned setup for the glass wall/door, barn door, and digital area as part of the full move and transition to that side of the office.</p>
+        <ul class="al">
+          <li>What is the current status of the glass wall/door installation?</li>
+          <li>What is the barn door plan and timeline?</li>
+          <li>What does the digital area setup need — screens, mounts, connections, equipment?</li>
+          <li>Who is responsible for coordinating each element?</li>
+          <li>What is the target date for the full transition to be complete?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="brief-footer">
+  <span>J&R Marketing &nbsp;·&nbsp; Digital. Print. Design.</span>
+  <span>July 9, 2026 &nbsp;·&nbsp; Vol. 1.5</span>
+</div>
+
+</div>
+<script>
+function S(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
